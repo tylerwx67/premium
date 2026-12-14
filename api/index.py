@@ -1365,6 +1365,9 @@ def build_ptb_app():
 
 
 @app.post("/webhook")
+@app.post("/api/index")
+@app.post("/api/index.py")
+@app.post("/")
 async def telegram_webhook(request: Request):
     if not BOT_TOKEN:
         return Response(content="BOT_TOKEN missing", status_code=500)
@@ -1377,5 +1380,7 @@ async def telegram_webhook(request: Request):
 
 
 @app.get("/")
+@app.get("/api/index")
+@app.get("/api/index.py")
 async def health_check():
     return {"status": "Premium Shop Bot is running on Vercel!"}
